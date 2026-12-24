@@ -84,6 +84,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: lokaclip-windows-test-${{ github.run_number }}
-          path: src-tauri/target/release/bundle/nsis/*.exe
+          # Cargo workspace since Dec 2026: target/ is at the repo root. The old
+          # path stays for refs from before that.
+          path: |
+            target/release/bundle/nsis/*.exe
+            src-tauri/target/release/bundle/nsis/*.exe
           retention-days: 3
           if-no-files-found: error
